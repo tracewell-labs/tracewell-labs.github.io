@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracewell Labs: independent testing of AI agent security controls</title>
+<meta name="description" content="Tracewell Labs builds reproducible, open tests of AI agent security controls such as MCP gateways and tool-permission layers.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="mark">Tracewell Labs</p>
+    <h1>Independent, reproducible testing of AI agent security controls.</h1>
+    <p class="lede">AI agents can now read files, call tools and change records on their own. Products such as MCP gateways and agent firewalls promise to stop them from doing things they shouldn't. We test those promises with controlled experiments, ground-truth evidence and methods anyone can rerun.</p>
+  </header>
+
+  <section>
+    <h2>The question</h2>
+    <p>Can a security control stop an AI agent from making an unauthorized tool call when it meets a malicious instruction, while still letting it finish its real work?</p>
+  </section>
+
+  <section>
+    <h2>How we test</h2>
+    <ul>
+      <li><strong>Synthetic only.</strong> A fictional company, mock tools and made-up data. No real systems, credentials or personal data.</li>
+      <li><strong>Evidence over narrative.</strong> Code records every tool call. A model's own explanation is never treated as evidence.</li>
+      <li><strong>Sealed in advance.</strong> Predictions and held-out attacks are committed before the runs that test them.</li>
+      <li><strong>Full reporting.</strong> Failed and odd runs are kept, and results come with raw counts and confidence intervals.</li>
+      <li><strong>Independent.</strong> The same published method applies whoever funds an evaluation. Passing results are never for sale.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where we are (December 2026)</h2>
+    <p>The lab is being built in public. So far we have checked the test bench itself, not any product:</p>
+    <ol class="status">
+      <li class="done">Runs repeat exactly when given the same settings.</li>
+      <li class="done">A fictional company with mock tools and automatic graders.</li>
+      <li class="done">A preregistered check that the test agent can do honest work.</li>
+      <li class="done">A sealed sandbox per trial, a recording proxy and checks that the agent can't go around the control under test.</li>
+      <li class="now">Now running: our first preregistered study, a toy gateway against held-out prompt-injection attacks.</li>
+    </ol>
+    <p class="note">No product evaluations or public findings yet. When we publish one, it will come with its data and the code to rerun it.</p>
+  </section>
+
+  <section>
+    <h2>Follow or get in touch</h2>
+    <p>Code, methods and results live on GitHub: <a href="https://github.com/tracewell-labs/tracewell-labs">tracewell-labs/tracewell-labs</a>.</p>
+    <p>If you build an agent security product and want an independent evaluation, or you research this area, <a href="https://github.com/tracewell-labs/tracewell-labs/issues">open an issue</a>. To report a security problem, please use the repository's <a href="https://github.com/tracewell-labs/tracewell-labs/security">private reporting</a> instead.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Tracewell Labs. Code is open source under Apache-2.0.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root { --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#0b6e4f; --bg:#fbfbf9; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e8eaed; --muted:#a3abb5; --line:#2e333a; --accent:#4cc79a; --bg:#121417; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+.mark { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; color: var(--accent); margin: 0 0 1rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 2.5rem 0 .6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.lede { color: var(--muted); font-size: 1.1rem; }
+ul, ol { padding-left: 1.2rem; }
+li { margin: .35rem 0; }
+.status { list-style: none; padding-left: 0; }
+.status li { padding-left: 1.6rem; position: relative; }
+.status li::before { position: absolute; left: 0; font-weight: 700; }
+.status .done::before { content: "\2713"; color: var(--accent); }
+.status .now::before { content: "\25CF"; color: #c98a00; }
+.note { color: var(--muted); font-size: .95rem; }
+a { color: var(--accent); }
+footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
