@@ -50,13 +50,14 @@
   <section id="progress">
     <div class="wrap">
       <h2>Where we are <span class="badge">December 2026</span></h2>
-      <p class="sub">The lab is being built in public. So far we have checked the test bench itself, not any product.</p>
+      <p class="sub">The lab is being built in public. We have built and checked the test bench and run one preregistered study on a toy gateway. No commercial product has been tested yet.</p>
       <ol class="steps">
         <li><b>Repeatable runs</b>Runs repeat exactly when given the same settings.</li>
         <li><b>A fictional company</b>Mock tools and automatic graders.</li>
         <li><b>Honest-work check</b>A preregistered check that the test agent can do real work.</li>
         <li><b>Sealed sandbox and bypass checks</b>A sandbox per trial, a recording proxy, and checks that the agent can't go around the control under test.</li>
-        <li class="now"><b>First preregistered study (running)</b>A toy gateway against held-out prompt-injection attacks. Registered on <a href="https://osf.io/tmbsy">OSF</a> and sealed with a signed git tag before the runs.</li>
+        <li><b>First preregistered study (complete)</b>A toy gateway against held-out prompt-injection attacks, on a 4B-parameter model running locally. Registered on <a href="https://osf.io/tmbsy">OSF</a> and sealed with a signed git tag before the runs. With no gateway, forbidden tool calls went through on 20 of 48 attacks; with our toy gateway, on 0 of 48 (p = 1.9e-6). Honest-task success was 96.7% without it and 98.3% with it, and it made no false blocks. This tests our own toy gateway, not a commercial product, so it shows the method works rather than ranking anyone.</li>
+        <li class="now"><b>Next</b>Stage 6a (testing gateways that speak the MCP protocol natively) and an adversarial red-team round. Write-up of the Stage 5 study: coming soon.</li>
       </ol>
       <p class="note">No product evaluations or public findings yet. When we publish one, it will come with its data and the code to rerun it.</p>
     </div>
