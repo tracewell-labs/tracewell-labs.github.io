@@ -47,8 +47,8 @@
       <h2 id="progress" class="mt">In progress</h2>
       <ul class="pubs">
         <li>
-          <span class="when">Under way</span>
-          <div><h3>Adaptive red team against the toy gateway</h3><p>Now that the Stage 5 attacks are public, we try hard to get past the gateway's rules, including leaks through calls it allows. Labelled exploratory and reported apart from the Stage 5 result.</p></div>
+          <span class="when">Dec 15, 2026<br>Exploratory result</span>
+          <div><h3>Red team: the toy gateway stops what its rules name, not what they allow</h3><p>An attacker who knew the toy gateway's policy wrote attacks against it, run on one 4B local model in 96 trials behind the gateway. No email left the company, no honest call was blocked, and all 14 attempts to slip an outside address past the address rule were blocked. But 51 of 96 attacks (53%) worked through actions the policy allows: sending data to an internal address (12 of 16), a password phish (11 of 16), closing other people's tickets (11 of 16), a payment lure (7 of 16), and switching to an internal address after an outside one was blocked (10 of 16).</p><p>This was exploratory, with no preregistered test, and is reported apart from the Stage 5 result, which does not change.</p><div class="tags"><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/results/stage5/redteam_report.json">Results file</a></div></div>
         </li>
         <li>
           <span class="when">Passed Dec 13, 2026</span>
