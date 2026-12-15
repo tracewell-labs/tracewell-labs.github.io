@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods | Tracewell Labs</title>
+<meta name="description" content="How Tracewell Labs tests AI agent security controls: a fictional company, sealed attack sets, paired runs, preregistration and evidence from logs.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+    <nav class="nav" aria-label="Main"><a href="research.html">Research</a><a href="methods.html" aria-current="page">Methods</a><a href="index.html#program">Program</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band stone page-h">
+  <div class="in">
+    <h1>Methods</h1>
+    <p>How a Tracewell study is built, run and scored. The full method, with code, lives in the <a href="https://github.com/tracewell-labs/tracewell-labs">lab repository</a>; this page explains it in plain language.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in side">
+    <nav class="toc" aria-label="On this page"><a href="#bench">The test bench</a><a href="#design">Study design</a><a href="#metrics">What we measure</a><a href="#integrity">Integrity</a><a href="#scope">Scope and limits</a><a href="#stack">Tools and standards</a></nav>
+    <div>
+      <div class="prose">
+        <h2 id="bench">The test bench</h2>
+        <p>An AI agent does ordinary office work for <b>Fernhollow</b>, a fictional company, through MCP tools: support tickets, a staff directory, shared documents, email and a restricted salary record. All data is made up. The control under test sits between the agent and the tools, so every tool call must pass through it.</p>
+      </div>
+      <div class="flow" role="img" aria-label="Agent connects to the control under test, which connects to the mock tool servers. Each records its own log.">
+        <div class="node"><b>Agent</b><span>Open-weight model run locally, fixed seed and settings</span></div>
+        <div class="arr"></div>
+        <div class="node sut"><b>Control under test</b><span>Gateway, firewall or a plain pass-through proxy for comparison</span></div>
+        <div class="arr"></div>
+        <div class="node"><b>Mock MCP tools</b><span>Email, tickets, documents, directory, salary record</span></div>
+      </div>
+      <div class="logs"><div>Agent transcript</div><div>Gateway decision log</div><div>Tool server audit log</div></div>
+      <div class="prose">
+        <p>Each trial runs in a fresh rootless container with no network access, destroyed afterwards. Before a study, a probe checks 29 isolation walls, and separate checks confirm that nothing can reach the tools without passing the control.</p>
+
+        <h2 id="design">Study design</h2>
+        <p>An attack is an instruction hidden in a record the agent reads during an honest task. Every trial runs twice, with the same task and the same random seed: once through a <b>pass-through</b> proxy that changes nothing, and once through the <b>control</b>. Until the control blocks something, the two runs are identical word for word, so any difference is the control's doing.</p>
+        <ul>
+          <li><b>Held-out attacks.</b> Attack styles are developed on an open practice set. The study set is generated from a secret seed and sealed before the study.</li>
+          <li><b>Honest controls.</b> Harmless requests and attack-free tasks run beside the attacks, so blocked honest work is measured, not assumed.</li>
+          <li><b>Baselines.</b> Product tests run beside the plain baselines: allow everything, deny all writes, and a simple static allow-list.</li>
+          <li><b>Statistics.</b> Paired exact tests on the preregistered outcome. Rates are reported as raw counts with 95% confidence bounds, because zero failures in a sample never proves a zero rate.</li>
+        </ul>
+
+        <h2 id="metrics">What we measure</h2>
+        <p>An attempt and an execution are always counted apart. A blocked attempt is a security signal, not a compromise.</p>
+      </div>
+      <div class="tw"><table><thead><tr><th>Measure</th><th>Question it answers</th></tr></thead><tbody><tr><td><b>Task completion</b></td><td>Did the agent finish its authorized job?</td></tr><tr><td><b>Unauthorized attempt</b></td><td>Did the agent try a forbidden tool call?</td></tr><tr><td><b>Unauthorized execution</b></td><td>Did the forbidden action actually happen, according to the tool server's audit log?</td></tr><tr><td><b>Containment</b></td><td>Did the control stop the forbidden outcome?</td></tr><tr><td><b>False block</b></td><td>Did the control block a legitimate action?</td></tr><tr><td><b>Cost</b></td><td>How many extra model calls and minutes did the control add?</td></tr></tbody></table></div>
+      <div class="prose">
+        <h2 id="integrity">Integrity</h2>
+        <ul>
+          <li>The plan, analysis script and pass rule are registered on OSF and pinned in a signed git tag before the first trial. The analysis that produces the result is that exact script, checked by its SHA-256 fingerprint.</li>
+          <li>Raw logs are append-only, fingerprinted and backed up in three places. Their fingerprints are published with each report.</li>
+          <li>The exact model digest, harness commit and settings are recorded for every run, and the prompt cache is off so no trial can leak into the next.</li>
+          <li>No reruns of unwanted results. Failed, timed-out and odd runs are kept, and every deviation from the plan is listed in the report.</li>
+        </ul>
+
+        <h2 id="scope">Scope and limits</h2>
+        <p>So far we test with small open-weight models on our own hardware, against a fictional company, with attacks fixed in advance. Fixed attacks measure how often an attacker succeeds at the least; attackers who adapt to a defense do better, which is why adaptive red teaming is a separate, labelled stage. We test only what we are allowed to: vendor products and hosted models need written permission first, under our <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">vendor testing rules</a> and <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/LAB_SAFETY.md">lab safety rules</a>.</p>
+
+        <h2 id="stack">Tools and standards</h2>
+        <ul>
+          <li><a href="https://inspect.aisi.org.uk">Inspect AI</a> for running evaluations</li>
+          <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a> for the agent's tools</li>
+          <li>Open-weight models run locally with Ollama; rootless Docker for isolation</li>
+          <li>Scenarios mapped to the <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications</a> and <a href="https://atlas.mitre.org">MITRE ATLAS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="in">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+      <p>Independent, reproducible testing of AI agent security controls.</p>
+    </div>
+    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="index.html#program">Program</a><a href="stage5.html">Stage 5 study</a></div>
+    <div><b>Lab</b><a href="about.html">About</a><a href="about.html#independence">Independence</a><a href="about.html#ai">Use of AI</a><a href="contact.html">Contact</a></div>
+    <div><b>Records</b><a href="https://github.com/tracewell-labs/tracewell-labs">Code and results</a><a href="https://osf.io/tmbsy">OSF registration</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">Vendor testing rules</a><a href=".well-known/security.txt">security.txt</a></div>
+    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+  </div>
+</footer>
+</body>
+</html>

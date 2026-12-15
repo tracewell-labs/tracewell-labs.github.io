@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Tracewell Labs</title>
+<meta name="description" content="Tracewell Labs is an independent, self-funded lab testing AI agent security controls. Our independence rules, vendor testing rules and use of AI.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+    <nav class="nav" aria-label="Main"><a href="research.html">Research</a><a href="methods.html">Methods</a><a href="index.html#program">Program</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band stone page-h">
+  <div class="in">
+    <h1>About the lab</h1>
+    <p>Tracewell Labs is an independent research lab, founded in December 2026, that tests whether the security controls sold for AI agents work as claimed.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in side">
+    <nav class="toc" aria-label="On this page"><a href="#why">Why this lab</a><a href="#independence">Independence</a><a href="#vendors">Testing products</a><a href="#ai">Use of AI</a><a href="#safety">Lab safety</a></nav>
+    <div class="prose">
+      <h2 id="why">Why this lab exists</h2>
+      <p>Companies are giving AI agents access to email, files and business systems, and a new market of gateways and agent firewalls promises to keep those agents in line. The people buying them have mostly vendor claims to go on. We think the field needs the kind of testing that antivirus and network security got years ago: independent, repeatable and open about its method.</p>
+      <p>We started by testing our own deliberately simple gateway, to prove the method can tell a working defense from no defense before we judge anyone else's product.</p>
+
+      <h2 id="independence">Independence and funding</h2>
+      <p>Tracewell Labs is self-funded. It has taken no money, free licences or other support from any company whose products it tests or plans to test. If that changes, the report concerned will say so.</p>
+      <ul>
+        <li>A vendor may pay for an evaluation, but never for a result, a pass mark, a ranking or the right to stop publication.</li>
+        <li>The same written method applies to every product, paid or not.</li>
+        <li>Every relationship with a vendor is disclosed in the report: payment, licences, advice or personal connections.</li>
+      </ul>
+
+      <h2 id="vendors">How we test products</h2>
+      <ul>
+        <li><b>Permission first.</b> No vendor product or hosted model is tested without written permission, recorded in our public <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/AUTHORIZATIONS.md">authorization register</a>. No vendor product has been tested yet.</li>
+        <li><b>Frozen configuration.</b> We test the shipped default and, if the vendor supplies one in writing before the run, a hardened configuration, and report both. No tuning after results are seen.</li>
+        <li><b>Factual review, not veto.</b> Vendors see draft findings about their product 14 days before publication. We correct errors of fact, and publish any written response unedited.</li>
+        <li><b>Coordinated disclosure.</b> If we find a vulnerability in a product, we report it privately and allow up to 90 days for a fix before publishing details.</li>
+      </ul>
+      <p>The full rules are in <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">VENDOR_TESTING.md</a>.</p>
+
+      <h2 id="ai">Use of AI in our work</h2>
+      <p>An AI assistant, Claude, helps write test code, documents and this website, and drafted the wording of the Stage 5 sealed attacks before the study, without the secret seed that chose each attack's details. A person starts every reportable run. Results come from logs and fixed analysis scripts, never from an AI's summary of what happened. Each report says what AI help it had.</p>
+
+      <h2 id="safety">Lab safety</h2>
+      <p>Experiments use synthetic data and mock tools only, run in isolated containers with no network, and never touch a real system without permission. Raw logs are never deleted. If an experiment would break one of our <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/LAB_SAFETY.md">lab safety rules</a>, it does not run.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="in">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+      <p>Independent, reproducible testing of AI agent security controls.</p>
+    </div>
+    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="index.html#program">Program</a><a href="stage5.html">Stage 5 study</a></div>
+    <div><b>Lab</b><a href="about.html">About</a><a href="about.html#independence">Independence</a><a href="about.html#ai">Use of AI</a><a href="contact.html">Contact</a></div>
+    <div><b>Records</b><a href="https://github.com/tracewell-labs/tracewell-labs">Code and results</a><a href="https://osf.io/tmbsy">OSF registration</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">Vendor testing rules</a><a href=".well-known/security.txt">security.txt</a></div>
+    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+  </div>
+</footer>
+</body>
+</html>
