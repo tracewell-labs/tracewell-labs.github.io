@@ -9,14 +9,14 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="in">
     <a class="brand" href="/"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect width="48" height="48" rx="7" fill="#141210"/><path d="M10 18H38" stroke="#eeeae4" stroke-width="4.5" stroke-linecap="round"/><path d="M10 31H24" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/><path d="M30 24.5V37.5" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/></svg>Tracewell Labs</a>
-    <nav class="nav" aria-label="Main"><a href="research.html">Research</a><a href="methods.html">Methods</a><a href="/#program">Program</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <nav class="nav" aria-label="Main"><a href="research.html">Research</a><a href="methods.html">Methods</a><a href="studies.html">Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   </div>
 </header>
 <main id="main">
@@ -25,7 +25,7 @@
   <div class="in">
     <div>
       <h1>We test whether AI agent security controls actually stop attacks.</h1>
-      <p class="lede">AI agents now read email, tickets and documents and then act through tools. Gateways and agent firewalls promise to block the harmful actions. Tracewell Labs measures that promise with preregistered experiments, sealed attack sets and evidence taken from logs, and publishes the code and records so others can check the work.</p>
+      <p class="lede">Tracewell Labs is an independent AI-agent security evaluation lab. AI agents now read email, tickets and documents and then act through tools, and gateways and agent firewalls promise to block the harmful actions. We test that promise with reproducible experiments, red teaming and evidence anyone can check. So far we have tested our own reference gateway; commercial products come next, only with their makers' written permission.</p>
       <div class="acts">
         <a class="btn solid" href="stage5.html">Read the Stage 5 study</a>
         <a class="btn" href="methods.html">How we test</a>
@@ -42,7 +42,7 @@
         <div class="lab"><span>Strict rule-based gateway</span><span class="val">0 of 48</span></div>
         <div class="track"><div class="fill w0"></div></div>
       </div>
-      <p class="cap">Exact sign-flip test, p = 1.9 &times; 10<sup>&minus;6</sup>. Honest-task success 49 of 50 in both setups, no false blocks. Our own toy gateway and one 4B local model: a check of the method, not a product rating.</p>
+      <p class="cap">Exact sign-flip test, p = 1.9 &times; 10<sup>&minus;6</sup>. Honest work: 49 of 50 trials in each setup on the five qualified tasks (58 vs 59 of 60 across all six), no false blocks. Our own toy gateway and one 4B local model: a check of the method, not a product rating.</p>
     </figure>
   </div>
 </section>
@@ -60,11 +60,25 @@
   </div>
 </section>
 
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <h2>What we work on</h2>
+      <p>Three areas, one method: plans committed before the runs, and results read from logs rather than from the agent's own account.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Agent security testing</h3><p>Whether an AI agent can be pushed into forbidden actions by instructions hidden in what it reads, and what stops it. Our <a href="study-5.html">Stage 5 study</a> and red team are here.</p></div>
+      <div><h3>Security product evaluation</h3><p>Testing the gateways and agent firewalls sold to stop those actions, beside simple baselines and with blocked honest work counted. No commercial product has been tested yet; the first needs its maker's written permission.</p></div>
+      <div><h3>MCP security</h3><p>Attacks that live in the Model Context Protocol layer itself, such as poisoned tool descriptions and hostile second servers. Our scripted Stage 6a suite is the first step.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band stone" id="program">
   <div class="in">
     <div class="head">
       <h2>Research program</h2>
-      <p>The lab is built in public, one checked stage at a time. Each stage has a pass rule written down before it runs, and the evidence for each finished stage is in the <a href="https://github.com/tracewell-labs/tracewell-labs">public repository</a>.</p>
+      <p>The lab is built in public, one checked stage at a time. Each stage has a pass rule written down before it runs, and the evidence for each finished stage is in the <a href="https://github.com/tracewell-labs/tracewell-labs">public repository</a>. The full list, including planned and withdrawn work, is in the <a href="studies.html">study register</a>.</p>
     </div>
     <div class="tw">
       <table class="prog">
@@ -76,7 +90,7 @@
 <tr><td class="n">4a</td><td><b>Sealed sandbox</b><small>Each trial runs in its own rootless container with no network.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 9</td></tr>
 <tr><td class="n">4b</td><td><b>Invisible proxy</b><small>A gateway can sit between agent and tools without changing honest results.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 10</td></tr>
 <tr><td class="n">4c</td><td><b>Bypass checks</b><small>The harness catches attempts to go around the gateway.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 10</td></tr>
-<tr><td class="n">5</td><td><b>First preregistered study</b><small>A strict toy gateway against 48 sealed prompt-injection attacks. Prediction <a href="stage5.html">supported</a>.</small></td><td class="st"><span class="ok">Done</span></td><td class="d">Dec 11</td></tr>
+<tr><td class="n">5</td><td><b>First preregistered study</b><small>A strict toy gateway against 48 sealed prompt-injection attacks. Prediction supported. <a href="study-5.html">Study page</a>.</small></td><td class="st"><span class="ok">Done</span></td><td class="d">Dec 11</td></tr>
 <tr><td class="n">6a</td><td><b>MCP protocol suite</b><small>Scripted, model-free attacks that live in the tool layer itself. Write-up to follow.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 13</td></tr>
 <tr><td class="n">RT</td><td><b>Policy-aware red team</b><small>An attacker who knew the toy gateway's rules got 51 of 96 attacks through: 44 by tool calls those rules allow, 7 by a fake link in the agent's answer, which a tool gateway never sees. No email left the company. Exploratory.</small></td><td class="st"><span class="ok">Done</span></td><td class="d">Dec 15</td></tr>
 <tr><td class="n">Next</td><td><b>First vendor gateway</b><small>A commercial gateway, tested only with the vendor's written permission, default and hardened settings.</small></td><td class="st"><span class="plan">Planned</span></td><td class="d">&nbsp;</td></tr>
@@ -126,10 +140,10 @@
       <a class="brand" href="/"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect width="48" height="48" rx="7" fill="#141210"/><path d="M10 18H38" stroke="#eeeae4" stroke-width="4.5" stroke-linecap="round"/><path d="M10 31H24" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/><path d="M30 24.5V37.5" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/></svg>Tracewell Labs</a>
       <p>Independent, reproducible testing of AI agent security controls.</p>
     </div>
-    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="/#program">Program</a><a href="stage5.html">Stage 5 study</a></div>
+    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="studies.html">Study register</a><a href="study-5.html">Stage 5 study</a></div>
     <div><b>Lab</b><a href="about.html">About</a><a href="about.html#independence">Independence</a><a href="about.html#ai">Use of AI</a><a href="contact.html">Contact</a></div>
     <div><b>Records</b><a href="https://github.com/tracewell-labs/tracewell-labs">Code and results</a><a href="https://osf.io/tmbsy">OSF registration</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">Vendor testing rules</a><a href=".well-known/security.txt">security.txt</a></div>
-    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>All dates are UTC</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
   </div>
 </footer>
 </body>

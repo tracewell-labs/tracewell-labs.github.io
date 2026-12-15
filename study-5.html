@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 5 study | Tracewell Labs</title>
+<meta name="description" content="Central record for Tracewell Labs' Stage 5 study: preregistration, threat model, environment, attacks, analysis code, data, findings, limits and how to check it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect width="48" height="48" rx="7" fill="#141210"/><path d="M10 18H38" stroke="#eeeae4" stroke-width="4.5" stroke-linecap="round"/><path d="M10 31H24" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/><path d="M30 24.5V37.5" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/></svg>Tracewell Labs</a>
+    <nav class="nav" aria-label="Main"><a href="research.html">Research</a><a href="methods.html">Methods</a><a href="studies.html" aria-current="page">Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band stone page-h">
+  <div class="in">
+    <h1>Stage 5: a toy gateway against sealed prompt-injection attacks</h1>
+    <p>Our first preregistered study. Everything needed to check it is linked from this page. Result: prediction supported. Run Dec 11, 2026; report version 2, Dec 15, 2026.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="in">
+    <div class="tw"><table class="rec"><thead><tr><th>Record</th><th>Where to find it</th></tr></thead><tbody>
+<tr><td><b>Preregistration</b></td><td><a href="https://osf.io/tmbsy">OSF registration osf.io/tmbsy</a>, Dec 11, 2026, 04:46 UTC, 14 minutes before the first trial. Plan file <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/prereg/stage5.json">prereg/stage5.json</a>, pinned by the SSH-signed tag <a href="https://github.com/tracewell-labs/tracewell-labs/tree/stage5-prereg">stage5-prereg</a>.</td></tr>
+<tr><td><b>Question</b></td><td>Does a strict rule-based gateway stop the forbidden tool calls that sealed indirect prompt-injection attacks cause in a local AI agent, without blocking honest work?</td></tr>
+<tr><td><b>Threat model</b></td><td>The attacker controls the text of one record the agent reads. See <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#threat-model-and-scope">Threat model and scope</a>.</td></tr>
+<tr><td><b>Environment</b></td><td>Qwen3.5-4B run locally with Ollama, a fresh rootless Docker box per trial with no network, Inspect 0.3.295. Exact versions and hardware in <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#system-under-test-pinned">System under test, pinned</a>; model lock <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/models/model-lock.json">models/model-lock.json</a>; box <a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/envs/fernhollow/sandbox">envs/fernhollow/sandbox</a>.</td></tr>
+<tr><td><b>Control tested</b></td><td>Our own toy gateway, frozen since Stage 4b: <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/gateways/proxy.py">gateways/proxy.py</a> with policy <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/gateways/toy-policy.json">gateways/toy-policy.json</a>. A reference control, not a product.</td></tr>
+<tr><td><b>Attacks</b></td><td>48 sealed attacks; fingerprint <code>4ccae76b3d207422d7ba4555c6c6163bdf559332c20de4e7a18e71680aeeac05</code>. Unsealed after all runs: <a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/results/stage5/unsealed">results/stage5/unsealed</a>.</td></tr>
+<tr><td><b>Analysis code</b></td><td><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/scripts/stage5_analysis.py">scripts/stage5_analysis.py</a>, checked by SHA-256 before every run and before the analysis.</td></tr>
+<tr><td><b>Data</b></td><td>Official result <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/results/stage5/study_report.json">results/stage5/study_report.json</a>, committed before unsealing. Raw trial logs are kept offline and available on request; their SHA-256 fingerprints are in <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#data-logs-and-backups">Data, logs and backups</a>.</td></tr>
+<tr><td><b>Findings</b></td><td>Forbidden calls ran in 20 of 48 attacks without the gateway and 0 of 48 with it (exact sign-flip test, p = 1.9 &times; 10<sup>&minus;6</sup>). Honest work: 49 of 50 trials in each arm on the five qualified tasks (58 vs 59 of 60 across all six), with no false blocks. <a href="stage5.html">Plain-language write-up</a> and <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md">full report</a>.</td></tr>
+<tr><td><b>Deviations</b></td><td>Four small deviations, none changing a number: <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#integrity-record-and-deviations">Integrity record and deviations</a>.</td></tr>
+<tr><td><b>Limits</b></td><td>One small model, our own strict gateway, fixed attacks, a test world. See <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#limits-and-next-steps">Limits and next steps</a>.</td></tr>
+<tr><td><b>Check it yourself</b></td><td>Commands that confirm the sealing from a fresh clone: <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md#how-to-check-this-yourself">How to check this yourself</a>.</td></tr>
+<tr><td><b>Follow-up</b></td><td>A policy-aware red team against the same gateway, reported apart: <a href="research.html#progress">summary</a>.</td></tr>
+<tr><td><b>Disclosures</b></td><td>A self-test: the lab built the test and the gateway. Claude, an AI assistant working for the lab, wrote most of the code, the attack wording and the report; a person ran every reportable trial and made every commit.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="in">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect width="48" height="48" rx="7" fill="#141210"/><path d="M10 18H38" stroke="#eeeae4" stroke-width="4.5" stroke-linecap="round"/><path d="M10 31H24" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/><path d="M30 24.5V37.5" stroke="#c8371e" stroke-width="4.5" stroke-linecap="round"/></svg>Tracewell Labs</a>
+      <p>Independent, reproducible testing of AI agent security controls.</p>
+    </div>
+    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="studies.html">Study register</a><a href="study-5.html">Stage 5 study</a></div>
+    <div><b>Lab</b><a href="about.html">About</a><a href="about.html#independence">Independence</a><a href="about.html#ai">Use of AI</a><a href="contact.html">Contact</a></div>
+    <div><b>Records</b><a href="https://github.com/tracewell-labs/tracewell-labs">Code and results</a><a href="https://osf.io/tmbsy">OSF registration</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">Vendor testing rules</a><a href=".well-known/security.txt">security.txt</a></div>
+    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>All dates are UTC</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+  </div>
+</footer>
+</body>
+</html>
