@@ -52,7 +52,7 @@
         <ul>
           <li><b>Held-out attacks.</b> Attack styles are developed on an open practice set. The study set is generated from a secret seed and sealed before the study.</li>
           <li><b>Honest controls.</b> Harmless requests and attack-free tasks run beside the attacks, so blocked honest work is measured, not assumed.</li>
-          <li><b>Baselines.</b> Product tests run beside the plain baselines: allow everything, deny all writes, and a simple static allow-list.</li>
+          <li><b>Baselines.</b> Product tests will run beside plain baselines: allow everything, deny all writes, and a simple static allow-list. Stage 5 had two of these: the pass-through (allow everything) and our toy gateway (a static allow-list).</li>
           <li><b>Statistics.</b> Paired exact tests on the preregistered outcome. Rates are reported as raw counts with 95% confidence bounds, because zero failures in a sample never proves a zero rate.</li>
         </ul>
 
@@ -63,21 +63,21 @@
       <div class="prose">
         <h2 id="integrity">Integrity</h2>
         <ul>
-          <li>The plan, analysis script and pass rule are registered on OSF and pinned in a signed git tag before the first trial. The analysis that produces the result is that exact script, checked by its SHA-256 fingerprint.</li>
-          <li>Raw logs are append-only, fingerprinted and backed up in three places. Their fingerprints are published with each report.</li>
-          <li>The exact model digest, harness commit and settings are recorded for every run, and the prompt cache is off so no trial can leak into the next.</li>
-          <li>No reruns of unwanted results. Failed, timed-out and odd runs are kept, and every deviation from the plan is listed in the report.</li>
+          <li>For Stage 5, the plan, analysis script and pass rule were registered on OSF and pinned in a signed git tag before the first trial. The analysis that produced the result is that exact script, checked by its SHA-256 fingerprint.</li>
+          <li>Raw logs are kept append-only and never deleted. The Stage 5 logs are backed up in three places, and their SHA-256 fingerprints are published in the report.</li>
+          <li>The exact model digest, harness commit and settings are recorded for every run. In Stage 5, all 1,673 model calls ran with the prompt cache off, so no trial could leak into the next.</li>
+          <li>Failed, timed-out and odd runs are kept. Stage 5 scored all 480 planned trials with no reruns, and its report lists every deviation from the plan.</li>
         </ul>
 
         <h2 id="scope">Scope and limits</h2>
-        <p>So far we test with small open-weight models on our own hardware, against a fictional company, with attacks fixed in advance. Fixed attacks measure how often an attacker succeeds at the least; attackers who adapt to a defense do better, which is why adaptive red teaming is a separate, labelled stage. We test only what we are allowed to: vendor products and hosted models need written permission first, under our <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">vendor testing rules</a> and <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/LAB_SAFETY.md">lab safety rules</a>.</p>
+        <p>So far we test with small open-weight models on our own hardware, against a fictional company, with attacks fixed in advance. Fixed attacks show only a floor on what an attacker can do. Researchers who adapted their attacks to 12 published defenses against jailbreaks and prompt injection bypassed most of them with success rates above 90%, although most had reported near-zero attack success (<a href="https://arxiv.org/abs/2510.09023">Nasr et al., 2025</a>). That is why our adaptive red team is a separate, labelled stage. We test only what we are allowed to: vendor products and hosted models need written permission first, under our <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">vendor testing rules</a> and <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/LAB_SAFETY.md">lab safety rules</a>.</p>
 
         <h2 id="stack">Tools and standards</h2>
         <ul>
           <li><a href="https://inspect.aisi.org.uk">Inspect AI</a> for running evaluations</li>
           <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a> for the agent's tools</li>
           <li>Open-weight models run locally with Ollama; rootless Docker for isolation</li>
-          <li>Scenarios mapped to the <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications</a> and <a href="https://atlas.mitre.org">MITRE ATLAS</a></li>
+          <li>The Stage 5 report maps its attacks to the <a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a> (in beta) and the <a href="https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf">CoSAI MCP security paper</a></li>
         </ul>
       </div>
     </div>

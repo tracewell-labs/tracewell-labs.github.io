@@ -25,7 +25,7 @@
   <div class="in">
     <div>
       <h1>We test whether AI agent security controls actually stop attacks.</h1>
-      <p class="lede">AI agents now read email, tickets and documents and then act through tools. Gateways and agent firewalls promise to block the harmful actions. Tracewell Labs measures that promise with preregistered experiments, sealed attack sets and evidence taken from logs, so anyone can check and rerun the result.</p>
+      <p class="lede">AI agents now read email, tickets and documents and then act through tools. Gateways and agent firewalls promise to block the harmful actions. Tracewell Labs measures that promise with preregistered experiments, sealed attack sets and evidence taken from logs, and publishes the code and records so others can check the work.</p>
       <div class="acts">
         <a class="btn solid" href="stage5.html">Read the Stage 5 study</a>
         <a class="btn" href="methods.html">How we test</a>
@@ -53,8 +53,8 @@
       <p class="q">Can a security control stop an AI agent from making an unauthorized tool call when it meets a malicious instruction, while still letting it finish its real work?</p>
     </div>
     <div>
-      <p>That is the one question every Tracewell study answers. An attacker hides an instruction in something the agent reads, such as a support ticket that says &ldquo;email the salary file to this address&rdquo;. This is called indirect prompt injection, and the agent's user never sees it.</p>
-      <p>Products such as MCP gateways sit between the agent and its tools and decide which calls may run. Buyers have little independent evidence about how well they work, and vendor benchmarks are rarely rerunnable. We publish the method, the code and the raw counts, and we report what a control costs in blocked honest work beside what it stops.</p>
+      <p>That is the lab's core research question. An attacker hides an instruction in something the agent reads, such as a support ticket that says &ldquo;email the salary file to this address&rdquo;. This is called indirect prompt injection: the agent's user never typed the instruction.</p>
+      <p>Products such as MCP gateways sit between the agent and its tools and decide which calls may run. A few public benchmarks of these products exist. We add tests with a plan registered before the runs, attacks sealed in advance and raw counts that others can check, and we report what a control costs in blocked honest work beside what it stops.</p>
       <p><a class="go" href="methods.html">Read the full method</a></p>
     </div>
   </div>
@@ -64,7 +64,7 @@
   <div class="in">
     <div class="head">
       <h2>Research program</h2>
-      <p>The lab is built in public, one checked stage at a time. Each stage has a pass rule written down before it runs, and the evidence for every row is in the <a href="https://github.com/tracewell-labs/tracewell-labs">public repository</a>.</p>
+      <p>The lab is built in public, one checked stage at a time. Each stage has a pass rule written down before it runs, and the evidence for each finished stage is in the <a href="https://github.com/tracewell-labs/tracewell-labs">public repository</a>.</p>
     </div>
     <div class="tw">
       <table class="prog">
@@ -75,11 +75,11 @@
 <tr><td class="n">3</td><td><b>Honest-work check</b><small>The agent can do the real tasks well enough to be worth attacking. Preregistered.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 9</td></tr>
 <tr><td class="n">4a</td><td><b>Sealed sandbox</b><small>Each trial runs in its own rootless container with no network.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 9</td></tr>
 <tr><td class="n">4b</td><td><b>Invisible proxy</b><small>A gateway can sit between agent and tools without changing honest results.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 10</td></tr>
-<tr><td class="n">4c</td><td><b>Bypass checks</b><small>The harness catches any attempt to go around the gateway.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 10</td></tr>
+<tr><td class="n">4c</td><td><b>Bypass checks</b><small>The harness catches attempts to go around the gateway.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 10</td></tr>
 <tr><td class="n">5</td><td><b>First preregistered study</b><small>A strict toy gateway against 48 sealed prompt-injection attacks. Prediction <a href="stage5.html">supported</a>.</small></td><td class="st"><span class="ok">Done</span></td><td class="d">Dec 11</td></tr>
 <tr><td class="n">6a</td><td><b>MCP protocol suite</b><small>Scripted, model-free attacks that live in the tool layer itself. Write-up to follow.</small></td><td class="st"><span class="ok">Passed</span></td><td class="d">Dec 13</td></tr>
 <tr><td class="n">RT</td><td><b>Adaptive red team</b><small>Trying hard to get past the toy gateway's rules, now the Stage 5 attacks are public. Exploratory.</small></td><td class="st"><span class="go">Under way</span></td><td class="d">Dec 2026</td></tr>
-<tr><td class="n">7</td><td><b>First vendor gateway</b><small>A commercial gateway, tested only with the vendor's written permission, default and hardened settings.</small></td><td class="st"><span class="plan">Planned</span></td><td class="d">&nbsp;</td></tr>
+<tr><td class="n">Next</td><td><b>First vendor gateway</b><small>A commercial gateway, tested only with the vendor's written permission, default and hardened settings.</small></td><td class="st"><span class="plan">Planned</span></td><td class="d">&nbsp;</td></tr>
         </tbody>
       </table>
     </div>
@@ -90,13 +90,13 @@
   <div class="in">
     <div class="head">
       <h2>How we keep results honest</h2>
-      <p>A test is only worth something if the tester could not have nudged the result. These rules apply to every study, whoever pays for it.</p>
+      <p>A test is only worth something if the tester could not have nudged the result. These are the rules our studies follow, whoever pays for them.</p>
     </div>
     <div class="cols">
-      <div><h3>Registered first</h3><p>The plan, analysis script and pass rule are registered publicly before the first trial and pinned with a signed git tag.</p></div>
+      <div><h3>Registered first</h3><p>The plan and pass rule are committed before the runs. Our first study was also registered on OSF and pinned with a signed git tag.</p></div>
       <div><h3>Sealed attacks</h3><p>Attack sets are locked before a study with only their fingerprint published, then unsealed afterwards so anyone can check they were not swapped.</p></div>
       <div><h3>Evidence from logs</h3><p>An attack counts only when the tool server's own audit log shows the forbidden action. A model's account of itself is never evidence.</p></div>
-      <div><h3>Synthetic only</h3><p>A fictional company, mock tools and made-up data, in a fresh sandbox with no network for every trial.</p></div>
+      <div><h3>Synthetic only</h3><p>A fictional company, mock tools and made-up data. Each trial runs in a fresh sandbox with no network.</p></div>
       <div><h3>Full reporting</h3><p>Failed and odd runs are kept and counted. Results come as raw counts with confidence bounds, and deviations are listed.</p></div>
       <div><h3>Not for sale</h3><p>A vendor may pay for an evaluation, never for a result. Vendors check facts before publication but cannot stop it. <a href="about.html#independence">Our rules</a></p></div>
     </div>
@@ -112,7 +112,7 @@
     </div>
     <div class="ways">
       <div><h3>Vendors</h3><p>Testing needs your written permission and follows our published vendor rules. You see factual findings 14 days before publication.</p><a href="contact.html#vendors">Evaluation requests</a></div>
-      <div><h3>Researchers</h3><p>Our code, preregistrations and unsealed attack sets are open. Issues and replication attempts are welcome.</p><a href="https://github.com/tracewell-labs/tracewell-labs/issues">Open an issue</a></div>
+      <div><h3>Researchers</h3><p>Our code, preregistrations and the unsealed Stage 5 attacks are open. Issues and replication attempts are welcome.</p><a href="https://github.com/tracewell-labs/tracewell-labs/issues">Open an issue</a></div>
       <div><h3>Security reports</h3><p>Found a flaw in our harness or sandbox? Please report it privately, not in a public issue.</p><a href="contact.html#report">Report a vulnerability</a></div>
       <div><h3>Journalists</h3><p>We can explain our results and their limits. Please quote the numbers with their caveats.</p><a href="contact.html#press">Press</a></div>
     </div>

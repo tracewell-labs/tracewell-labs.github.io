@@ -24,7 +24,7 @@
 <section class="band stone page-h">
   <div class="in">
     <h1>About the lab</h1>
-    <p>Tracewell Labs is an independent research lab, founded in December 2026, that tests whether the security controls sold for AI agents work as claimed.</p>
+    <p>Tracewell Labs is an independent research lab, started in December 2026, that tests whether the security controls sold for AI agents work as claimed.</p>
   </div>
 </section>
 
@@ -33,7 +33,7 @@
     <nav class="toc" aria-label="On this page"><a href="#why">Why this lab</a><a href="#independence">Independence</a><a href="#vendors">Testing products</a><a href="#ai">Use of AI</a><a href="#safety">Lab safety</a></nav>
     <div class="prose">
       <h2 id="why">Why this lab exists</h2>
-      <p>Companies are giving AI agents access to email, files and business systems, and a new market of gateways and agent firewalls promises to keep those agents in line. The people buying them have mostly vendor claims to go on. We think the field needs the kind of testing that antivirus and network security got years ago: independent, repeatable and open about its method.</p>
+      <p>Companies are giving AI agents access to email, files and business systems, and a new market of gateways and agent firewalls promises to keep those agents in line. Antivirus products have long had independent testers and, since 2008, a testing standards body, the <a href="https://www.amtso.org/about-amtso/">Anti-Malware Testing Standards Organization</a>. We think agent security controls need testing of the same kind: independent, repeatable and open about its method.</p>
       <p>We started by testing our own deliberately simple gateway, to prove the method can tell a working defense from no defense before we judge anyone else's product.</p>
 
       <h2 id="independence">Independence and funding</h2>
@@ -54,7 +54,7 @@
       <p>The full rules are in <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">VENDOR_TESTING.md</a>.</p>
 
       <h2 id="ai">Use of AI in our work</h2>
-      <p>An AI assistant, Claude, helps write test code, documents and this website, and drafted the wording of the Stage 5 sealed attacks before the study, without the secret seed that chose each attack's details. A person starts every reportable run. Results come from logs and fixed analysis scripts, never from an AI's summary of what happened. Each report says what AI help it had.</p>
+      <p>An AI assistant, Claude, wrote most of the lab's code, the wording of the Stage 5 sealed attacks and the Stage 5 report, and helps build this website. It wrote the attack wording before the study and never saw the secret seed that chose each attack's details. A person starts every reportable run. In Stage 5 that person also made every commit to the lab's repository and did not see the sealed attacks until all runs were done, and each AI-written kit was tested and checked by fingerprint before use. Results come from logs and fixed analysis scripts, not from an AI's account of what happened. The <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md">Stage 5 report</a> sets out this disclosure in full.</p>
 
       <h2 id="safety">Lab safety</h2>
       <p>Experiments use synthetic data and mock tools only, run in isolated containers with no network, and never touch a real system without permission. Raw logs are never deleted. If an experiment would break one of our <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/LAB_SAFETY.md">lab safety rules</a>, it does not run.</p>
