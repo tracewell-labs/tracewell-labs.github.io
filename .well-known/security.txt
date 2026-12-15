@@ -1,0 +1,6 @@
+Contact: mailto:security@tracewelllabs.dev
+Contact: https://github.com/tracewell-labs/tracewell-labs/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://tracewelllabs.dev/.well-known/security.txt
+Policy: https://github.com/tracewell-labs/tracewell-labs/blob/main/SECURITY.md

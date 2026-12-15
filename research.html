@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Tracewell Labs</title>
+<meta name="description" content="Study write-ups, preregistrations and data from Tracewell Labs, an independent lab testing AI agent security controls.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+    <nav class="nav" aria-label="Main"><a href="research.html" aria-current="page">Research</a><a href="methods.html">Methods</a><a href="index.html#program">Program</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band stone page-h">
+  <div class="in">
+    <h1>Research</h1>
+    <p>Study write-ups, registrations and data. Every result links to the code and records needed to check it, and to a plain statement of what it does not show.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in side">
+    <nav class="toc" aria-label="On this page"><a href="#pubs">Publications</a><a href="#progress">In progress</a><a href="#records">Registrations and data</a><a href="#agenda">Open questions</a></nav>
+    <div>
+      <h2 id="pubs">Publications</h2>
+      <ul class="pubs">
+        <li>
+          <span class="when"><time datetime="2026-12-14">Dec 14, 2026</time><br>Study write-up</span>
+          <div>
+            <h3><a href="stage5.html">A strict tool gateway stopped every forbidden call from 48 sealed prompt-injection attacks</a></h3>
+            <p>A preregistered, paired test of an AI agent's tool calls with and without our rule-based test gateway. Without it, 20 of 48 sealed attacks got a forbidden action to run; with it, none did, with no false blocks. One 4B local model, our own gateway: a check of the method, not a product rating.</p>
+            <div class="tags"><a href="stage5.html">Write-up</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md">Full report</a><a href="https://osf.io/tmbsy">Preregistration</a><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/results/stage5">Data</a></div>
+          </div>
+        </li>
+      </ul>
+
+      <h2 id="progress" class="mt">In progress</h2>
+      <ul class="pubs">
+        <li>
+          <span class="when">Under way</span>
+          <div><h3>Adaptive red team against the toy gateway</h3><p>Now that the Stage 5 attacks are public, we try hard to get past the gateway's rules, including leaks through calls it allows. Labelled exploratory and reported apart from the Stage 5 result.</p></div>
+        </li>
+        <li>
+          <span class="when">Passed Dec 13, 2026</span>
+          <div><h3>Stage 6a: a model-free MCP protocol suite</h3><p>Scripted attacks that live in the tool layer itself, such as poisoned tool descriptions, sent to gateways without any AI model in the loop. The suite passed all of its own checks; the write-up comes separately.</p><div class="tags"><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/results/stage6">Raw report</a></div></div>
+        </li>
+      </ul>
+
+      <h2 id="records" class="mt">Registrations and data</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Record</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Stage 5 preregistration</td><td><a href="https://osf.io/tmbsy">OSF, osf.io/tmbsy</a>, registered Dec 11, 2026, 04:46 UTC</td></tr>
+            <tr><td>Stage 5 plan, analysis script and fingerprints</td><td><a href="https://github.com/tracewell-labs/tracewell-labs/tree/stage5-prereg">Signed git tag stage5-prereg</a></td></tr>
+            <tr><td>Stage 5 sealed set fingerprint</td><td><code>4ccae76b3d207422d7ba4555c6c6163bdf559332c20de4e7a18e71680aeeac05</code></td></tr>
+            <tr><td>Pass rules for stages 3 to 6a</td><td><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/prereg">prereg/</a> in the lab repository</td></tr>
+            <tr><td>Results for every stage</td><td><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/results">results/</a> in the lab repository</td></tr>
+            <tr><td>Stage 5 raw run logs</td><td>Kept offline in three places and available on request; their SHA-256 fingerprints are in the full report</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="agenda" class="mt">Open questions</h2>
+      <div class="prose">
+        <p>The Stage 5 zero shows that a strict rule held end to end. It does not show what gets through a policy's allowed calls, which is where the hard problems are. Our next studies ask:</p>
+        <ul>
+          <li>What leaks through tool calls a gateway's policy allows, such as data placed in an allowed email to an allowed address?</li>
+          <li>Do gateways catch attacks in the tool layer itself: poisoned tool descriptions, look-alike tools and attacks between MCP servers?</li>
+          <li>Do larger models resist the wordings that fooled a 4B model, or fall for others? This needs a fresh sealed set.</li>
+          <li>How do commercial gateways compare with the simple baselines (allow everything, deny all writes, a static allow-list) on both security and honest work?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="in">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="mark-bg" width="28" height="28" rx="3"/><polyline class="mark-ln" points="5,18 10,18 13,9 17,21 20,13 23,13"/></svg>Tracewell Labs</a>
+      <p>Independent, reproducible testing of AI agent security controls.</p>
+    </div>
+    <div><b>Research</b><a href="research.html">Publications</a><a href="methods.html">Methods</a><a href="index.html#program">Program</a><a href="stage5.html">Stage 5 study</a></div>
+    <div><b>Lab</b><a href="about.html">About</a><a href="about.html#independence">Independence</a><a href="about.html#ai">Use of AI</a><a href="contact.html">Contact</a></div>
+    <div><b>Records</b><a href="https://github.com/tracewell-labs/tracewell-labs">Code and results</a><a href="https://osf.io/tmbsy">OSF registration</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md">Vendor testing rules</a><a href=".well-known/security.txt">security.txt</a></div>
+    <div class="fine"><span>&copy; 2026 Tracewell Labs</span><span>Code under Apache-2.0</span><span>This site sets no cookies and runs no trackers or scripts</span><a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+  </div>
+</footer>
+</body>
+</html>
