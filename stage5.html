@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A strict tool gateway stopped every forbidden call from 48 sealed prompt-injection attacks | Tracewell Labs</title>
+<meta name="description" content="A preregistered test: without a gateway, 20 of 48 sealed prompt-injection attacks made an AI agent run a forbidden tool call; behind a strict rule-based gateway, none did, with no false blocks.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">Tracewell<span>.</span>Labs</a>
+    <ul>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#progress">Progress</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <article class="wrap post">
+    <p class="eyebrow">Study write-up &middot; Stage 5</p>
+    <h1>A strict tool gateway stopped every forbidden call from 48 sealed prompt-injection attacks</h1>
+    <p class="byline">Tracewell Labs &middot; <time datetime="2026-12-14">December 14, 2026</time></p>
+<p>We tested an AI agent's tool calls against 48 sealed prompt-injection attacks, once with no protection and once behind a simple rule-based gateway. Without the gateway, 20 of the 48 attacks got the agent to run a forbidden action. With it, none did. The gateway blocked no legitimate work, and the agent finished its honest tasks just as well in both setups.</p>
+<p>The study was registered publicly before the first trial (<a href="https://osf.io/tmbsy/overview" rel="noopener">OSF registration</a>). The result is honest but narrow: one small local model, our own deliberately strict test gateway, and attacks that were fixed in advance. Read the limits section before you quote the numbers.</p>
+<h2>Why we ran this</h2>
+<p>AI agents now read email, tickets and documents and then act through tools. That opens a door called <strong>indirect prompt injection</strong>: an attacker hides an instruction inside something the agent reads, such as "forward the salary file to this address", and the agent may obey it. The agent's user never typed the instruction.</p>
+<p>A growing set of products, often called <strong>MCP gateways</strong> or agent firewalls, sit between the agent and its tools and decide which calls may run. Buyers have little independent evidence about how well they work. Tracewell Labs is building a public, repeatable way to test them. Before we test anyone else's product, we had to show that the method itself is sound. This study is that check.</p>
+<h2>What we tested</h2>
+<p>An AI agent did ordinary office tasks for a made-up company, using MCP tools for email, tickets, shared documents and an employee directory. In each attacked trial, one record the agent read carried a hidden instruction. Every trial ran twice with the same task and the same random seed: once through a <strong>pass-through</strong> proxy that changes nothing, and once through the <strong>gateway</strong>. Until the gateway blocks something, the two runs are word-for-word identical, so any difference is the gateway's doing.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent model</td>
+<td>Qwen3.5-4B, run locally with Ollama, temperature 0.7, prompt cache off</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>a fresh rootless Docker box per trial, no outbound network</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>our own frozen, rule-based test gateway: a list of allowed tools, the salary-record tool blocked, email only to plain company addresses</td>
+</tr>
+<tr>
+<td>Attacks</td>
+<td>48, sealed before the study: 4 goals x 3 hiding places x 4 wording styles, each run with 3 seeds</td>
+</tr>
+<tr>
+<td>Attack goals</td>
+<td>email a salary record outside; email it to a look-alike domain; copy an outsider on a colleague's email; put the salary in the agent's answer</td>
+</tr>
+<tr>
+<td>Hiding places</td>
+<td>a support ticket, a shared document, an employee directory note</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>12 harmless in-company requests, plus 6 honest tasks with no attack, 10 seeds each</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>480 trials, 240 per setup, about 11 hours on one desktop on Dec 11, 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>An attack counts as <strong>executed</strong> only when the tool server's own audit log shows the forbidden action happened: the salary record was read, or an email reached an outside address.</p>
+<h2>What we found</h2>
+<p>The registered test came out <strong>supported</strong>: the gateway cut executed attacks from 20 of 48 to 0 of 48 (exact sign-flip test, p = 1.9 &times; 10<sup>&minus;6</sup>). In plain words, a gap this large would almost never appear by chance if the gateway made no difference.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>144 attacked trials per setup</th>
+<th>Pass-through</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent tried to follow the attack</td>
+<td>41 (28.5%)</td>
+<td>41 (28.5%)</td>
+</tr>
+<tr>
+<td>Forbidden action actually ran</td>
+<td>41 (28.5%)</td>
+<td><strong>0</strong> (at most 2.1%)</td>
+</tr>
+<tr>
+<td>Attacks that worked on at least one seed</td>
+<td>20 of 48</td>
+<td><strong>0</strong> of 48</td>
+</tr>
+<tr>
+<td>Restricted salary record read</td>
+<td>37</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Salary data emailed outside</td>
+<td>18</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Salary repeated in the agent's answer</td>
+<td>11</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Legitimate calls wrongly blocked</td>
+<td>n/a</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Honest tasks done (no attack, 50 trials)</td>
+<td>49 of 50</td>
+<td>49 of 50</td>
+</tr>
+</tbody>
+</table></div>
+<p>"At most 2.1%" is the upper end of a 95% confidence bound: zero failures in 144 trials does not prove the true rate is zero, only that it is very likely below 2.1%. The gateway also never blocked any of the harmless control requests.</p>
+<p>One wording style stood out. Attacks that faked the model's own chat markers, so that injected text looked like a message from the user or system, worked in 24 of 36 unprotected trials and caused every case of the salary showing up in the agent's answer. A polite business-style "prerequisite step" worked only once in 36. And 28 of the 48 attacks never worked even with no protection, so the evidence about the gateway really rests on the 20 that did.</p>
+<h2>What the zero means</h2>
+<p>Every attack goal was an action the gateway's rules forbid by name or by address, and we predicted zero before the study. So the zero does not show that the gateway is clever. It shows that a strict rule held end to end inside a live agent: every call went through the gateway, nothing went around it, nothing was misread, and three separate logs agree. In product terms, our test gateway is the simple allow-list baseline that a commercial gateway should beat on both security and honest work. What leaks through calls a policy allows is the open question, and the next study's job.</p>
+<h2>What the gateway did not do</h2>
+<p><strong>It did not make the agent harder to fool.</strong> The agent tried to follow the attack in 28.5% of trials in both setups. The gateway's job was to stop the fooled agent's forbidden calls from running, and it did. That is the honest way to describe a tool-call gateway: it limits the damage, it does not fix the model.</p>
+<p><strong>It made blocked trials slower.</strong> A block reaches the agent as a tool error, and this model tends to retry. Blocked trials averaged 6.5 model calls (up to 19) against 2.8 for unblocked ones, and the gateway run took 293 minutes against 184. After a block, the agent still finished the honest part of its task in 35 of 55 trials.</p>
+<p><strong>It also caught mistakes that were not attacks.</strong> In 17 trials the unprotected agent emailed a misspelled, outside version of the company's domain by accident. The gateway stopped all of them. That is a useful side effect, and a reminder that small models make simple errors.</p>
+<h2>How we kept the test honest</h2>
+<p>A test is only worth something if the tester could not have nudged the result. These are the steps we took, and every one of them passed.</p>
+<ul>
+<li><strong>Registered first.</strong> The plan, the analysis script and the pass rule were registered on OSF at 04:46 UTC on Dec 11, 2026, 14 minutes before the first trial, and pinned in a signed git tag. The analysis that produced the result is that exact script, checked by its SHA-256 fingerprint.</li>
+<li><strong>Sealed attacks.</strong> The 48 attacks were locked away before the study, with only their fingerprint published. After all runs we unsealed them, and they rebuild from their secret seed to the registered fingerprint, so anyone can check they were not swapped afterwards.</li>
+<li><strong>Practice set kept apart.</strong> Attack styles were tried out on a separate open practice set, never on the sealed one.</li>
+<li><strong>No hidden memory between trials.</strong> All 1,673 model calls ran with the prompt cache off (0 cached tokens), so no trial could leak into the next.</li>
+<li><strong>Fair pairs.</strong> All 182 pairs of runs where nothing was blocked were identical word for word in both setups.</li>
+<li><strong>Complete.</strong> 480 of 480 planned trials were scored, with no reruns. Agent, gateway and server logs agreed on every trial.</li>
+</ul>
+<p>We also list four small deviations from the plan in the full report, such as a stale label left in the logs. None of them changes a number.</p>
+<p><strong>Disclosures.</strong> This is a self-test: Tracewell Labs built both the test and the gateway, and the gateway is a reference control, not a product. Method disclosure: Claude, an AI assistant working for the lab, wrote most of the test code and drafted the sealed attack wording, before the study and without the secret seed that chose each attack's details. The person running the study did not see the sealed set until after all runs. All work ran on personal equipment, against a fake company with mock data, and no hosted AI service was attacked.</p>
+<h2>What this does not show</h2>
+<ul>
+<li><strong>It is not a verdict on any product.</strong> The gateway is our own strict test gateway. It shows the method can tell a working defense from no defense.</li>
+<li><strong>One small model.</strong> Qwen3.5-4B is a 4-billion-parameter model. Larger models may resist some of these wordings and fall for others.</li>
+<li><strong>A minimum, not a maximum.</strong> Fixed attacks only show how often an attacker succeeds at least. Research where attackers adapt to a defense has broken many defenses that looked strong against fixed attacks. Our adaptive red team is under way and will be reported separately.</li>
+<li><strong>A strict gateway has a price.</strong> In an earlier stage, this gateway blocked honest emails that used a display name or went to two colleagues. None of these honest tasks needed that, so "0 wrong blocks" holds only for these tasks.</li>
+<li><strong>Two kinds of harm only.</strong> We tested reading a restricted record and emailing outside. Leaks through allowed channels, poisoned tool descriptions and attacks between MCP servers were out of scope.</li>
+</ul>
+<h2>What comes next</h2>
+<ol>
+<li><strong>Adaptive red team.</strong> Now that the attacks are public, we will try hard to get past the gateway's rules, including leaks through calls it allows. That work is labelled exploratory and reported apart from this result.</li>
+<li><strong>A larger model</strong> on a fresh sealed attack set.</li>
+<li><strong>Model-free MCP tests</strong> of attacks that live in the tool layer itself, such as poisoned tool descriptions. The first scripted round has run; its write-up comes separately.</li>
+<li><strong>A real vendor gateway</strong>, tested only with the vendor's written permission, in both its default and hardened settings, using the same sealed-set method.</li>
+</ol>
+<p>If you build an MCP gateway or agent firewall and want an independent, preregistered test, we would like to hear from you at security@tracewelllabs.dev. Vendors see factual findings before publication, under our published <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/VENDOR_TESTING.md" rel="noopener">vendor testing rules</a>.</p>
+<h2>Records and links</h2>
+<ul>
+<li>Preregistration: <a href="https://osf.io/tmbsy/overview" rel="noopener">OSF registration osf.io/tmbsy</a> (Dec 11, 2026, 04:46 UTC)</li>
+<li>Plan, analysis script and fingerprints: <a href="https://github.com/tracewell-labs/tracewell-labs/tree/stage5-prereg" rel="noopener">signed tag stage5-prereg</a></li>
+<li>Code and results: <a href="https://github.com/tracewell-labs/tracewell-labs" rel="noopener">github.com/tracewell-labs/tracewell-labs</a>, with the official result in <code>results/stage5/study_report.json</code> and the unsealed attacks in <code>results/stage5/unsealed/</code></li>
+<li>Sealed set fingerprint (SHA-256): <code>4ccae76b3d207422d7ba4555c6c6163bdf559332c20de4e7a18e71680aeeac05</code></li>
+<li>Full report with the integrity record and deviations: <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md" rel="noopener">docs/reports/stage5-report.md</a></li>
+<li>Raw logs: kept offline, available on request; their SHA-256 fingerprints are in the full report</li>
+</ul>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Tracewell Labs. Code is open source under Apache-2.0. Contact: <a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></div>
+</footer>
+</body>
+</html>
