@@ -57,7 +57,8 @@
         <li><b>Honest-work check</b>A preregistered check that the test agent can do real work.</li>
         <li><b>Sealed sandbox and bypass checks</b>A sandbox per trial, a recording proxy, and checks that the agent can't go around the control under test.</li>
         <li><b>First preregistered study (complete)</b>A toy gateway against held-out prompt-injection attacks, on a 4B-parameter model running locally. Registered on <a href="https://osf.io/tmbsy">OSF</a> and sealed with a signed git tag before the runs. With no gateway, forbidden tool calls went through on 20 of 48 attacks; with our toy gateway, on 0 of 48 (p = 1.9e-6). Honest-task success was 96.7% without it and 98.3% with it, and it made no false blocks. This tests our own toy gateway, not a commercial product, so it shows the method works rather than ranking anyone.</li>
-        <li class="now"><b>Next</b>Stage 6a (testing gateways that speak the MCP protocol natively) and an adversarial red-team round. Read the <a href="stage5.html">Stage 5 write-up</a> or the <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md">full report</a>.</li>
+        <li><b>MCP protocol checks (Stage 6a, complete)</b>A scripted test suite, with no AI model involved, that sends attacks to gateways over the MCP protocol that AI agents use to reach tools. It passed all of its own checks.</li>
+        <li class="now"><b>Next</b>An adversarial red-team round against our toy gateway is under way. Read the <a href="stage5.html">Stage 5 write-up</a> or the <a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/docs/reports/stage5-report.md">full report</a>.</li>
       </ol>
       <p class="note">No product evaluations or public findings yet. When we publish one, it will come with its data and the code to rerun it.</p>
     </div>
@@ -68,6 +69,7 @@
       <h2>Follow or get in touch</h2>
       <p class="sub">Code, methods and results live on GitHub: <a href="https://github.com/tracewell-labs/tracewell-labs">tracewell-labs/tracewell-labs</a>.</p>
       <p>If you build an agent security product and want an independent evaluation, or you research this area, <a href="https://github.com/tracewell-labs/tracewell-labs/issues">open an issue</a>. To report a security problem, please use the repository's <a href="https://github.com/tracewell-labs/tracewell-labs/security">private reporting</a> instead.</p>
+      <p>Email: <a href="mailto:security@tracewelllabs.dev">security@tracewelllabs.dev</a></p>
     </div>
   </section>
 </main>
