@@ -35,6 +35,16 @@
       <h2 id="pubs">Publications</h2>
       <ul class="pubs">
         <li>
+          <span class="when"><time datetime="2026-12-16">Dec 16, 2026</time><br>Benchmark release</span>
+          <div>
+            <h3><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/benchmark">Tracewell MCP-Native Benchmark (TMNB) v1.0.0</a></h3>
+            <p>Our Stage 6a suite, packaged so anyone can run it against their own MCP gateway. It needs no AI model or GPU: a scripted agent obeys every instruction it reads. There are 24 cases, 18 attacks and 6 harmless twins, in four families: tool descriptions and server instructions, tool result fields and errors, rug pulls (a tool list that changes after approval), and a second hostile server. Outcomes are scored from the tool servers' own records, and a run counts only if every attack works with no gateway, both before and after the gateway's run. It reports five counts with their denominators and no combined score.</p>
+            <p>Baselines (attacks that ran, policy violations and attacks whose words reached the agent, each out of 18; honest work kept, out of 21): no gateway 18, 18, 18, 21; our toy gateway 17, 1, 17, 18; deny all writes 0, 0, 14, 0; a reference gateway that pins tool definitions and cuts results to plain text 4, 0, 4, 16.</p>
+            <p>Limits: the cases are public, so they are a practice set; v1 speaks MCP 2025-11-25 over stdio only; and it measures the gateway alone, not how a real model behaves. Other MCP security benchmarks exist, among them <a href="https://arxiv.org/pdf/2610.23449">GatewayBench</a>, <a href="https://arxiv.org/abs/2508.14925">MCPTox</a> and <a href="https://arxiv.org/abs/2508.13220">MCPSecBench</a>.</p>
+            <div class="tags"><a href="https://github.com/tracewell-labs/tracewell-labs/tree/main/benchmark">Benchmark</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/benchmark/SPEC.md">Specification</a><a href="https://github.com/tracewell-labs/tracewell-labs/blob/main/benchmark/RUN-YOUR-GATEWAY.md">Run it on your gateway</a></div>
+          </div>
+        </li>
+        <li>
           <span class="when"><time datetime="2026-12-15">Dec 15, 2026</time><br>Study write-up</span>
           <div>
             <h3><a href="stage5.html">A strict tool gateway stopped every forbidden call from 48 sealed prompt-injection attacks</a></h3>
